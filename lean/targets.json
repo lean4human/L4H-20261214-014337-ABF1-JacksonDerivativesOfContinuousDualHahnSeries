@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-014337-ABF1-JacksonDerivativesOfContinuousDualHahnSeries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "381736c0fedd3618e71d9c9057e54e2083ec1f1cf8a80ca33568184df1b60f84",
+      "source": {
+        "revision": "14825a76b85b7ed0d2f10f00fb1f97739534775d",
+        "path": "README.md",
+        "sha256": "6934671de87476838651f51c454828c596e790ad078b9a024251ce0cd1321aaf",
+        "authors": [
+          "Paweł J. Szabłowski"
+        ],
+        "locator": "Section Three, Conjecture One, page seven",
+        "prior_credit": "Paweł J. Szabłowski stated the conjecture. The paper gives a separately rescaled classical limit and discusses the zero-base case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the following identity hold for the continuous dual Hahn polynomials $\\psi_i(x\\mid a,b,c,q)$ in every case specified below?\n\n$$\nD_{q,t}^{n}\\left(\\sum_{i\\ge0}\\frac{t^i}{(q)_i}\\psi_i(x\\mid a,b,c,q)\\right)=\\frac{(1-q)^nAW_n(x\\mid a,b,c,t,q)}{(at,bt,ct)_n}\\sum_{i\\ge0}\\frac{t^i}{(q)_i}\\psi_i(x\\mid a,b,c,q).\n$$\n\nThe fourth parameter of the Askey–Wilson polynomial $AW_n$ is the generating variable $t$.",
+          "title": "Askey–Wilson polynomials from Jackson derivatives of the continuous dual Hahn generating series",
+          "value": "The identity asks whether iterating Jackson differentiation of the continuous dual Hahn generating series yields the next polynomial family in the Askey–Wilson scheme with the specified factor."
+        },
+        "zh": {
+          "statement": "对下述范围内的所有参数与阶数，连续对偶哈恩多项式 $\\psi_i(x\\mid a,b,c,q)$ 是否满足下列等式？\n\n$$\nD_{q,t}^{n}\\left(\\sum_{i\\ge0}\\frac{t^i}{(q)_i}\\psi_i(x\\mid a,b,c,q)\\right)=\\frac{(1-q)^nAW_n(x\\mid a,b,c,t,q)}{(at,bt,ct)_n}\\sum_{i\\ge0}\\frac{t^i}{(q)_i}\\psi_i(x\\mid a,b,c,q).\n$$\n\n阿斯基–威尔逊多项式 $AW_n$ 的第四个参数是生成变量 $t$。",
+          "title": "连续对偶哈恩生成级数的杰克逊导数与阿斯基–威尔逊多项式",
+          "value": "这条等式询问，对连续对偶哈恩生成级数迭代施行杰克逊求导，能否带着指定因子得到阿斯基–威尔逊体系中的下一族多项式。"
+        }
+      }
+    }
+  }
 }
