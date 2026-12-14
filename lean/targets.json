@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "381736c0fedd3618e71d9c9057e54e2083ec1f1cf8a80ca33568184df1b60f84",
-      "source": {
-        "revision": "14825a76b85b7ed0d2f10f00fb1f97739534775d",
-        "path": "README.md",
-        "sha256": "6934671de87476838651f51c454828c596e790ad078b9a024251ce0cd1321aaf",
-        "authors": [
-          "Paweł J. Szabłowski"
-        ],
-        "locator": "Section Three, Conjecture One, page seven",
-        "prior_credit": "Paweł J. Szabłowski stated the conjecture. The paper gives a separately rescaled classical limit and discusses the zero-base case."
-      },
       "reading": {
         "en": {
           "statement": "Does the following identity hold for the continuous dual Hahn polynomials $\\psi_i(x\\mid a,b,c,q)$ in every case specified below?\n\n$$\nD_{q,t}^{n}\\left(\\sum_{i\\ge0}\\frac{t^i}{(q)_i}\\psi_i(x\\mid a,b,c,q)\\right)=\\frac{(1-q)^nAW_n(x\\mid a,b,c,t,q)}{(at,bt,ct)_n}\\sum_{i\\ge0}\\frac{t^i}{(q)_i}\\psi_i(x\\mid a,b,c,q).\n$$\n\nThe fourth parameter of the Askey–Wilson polynomial $AW_n$ is the generating variable $t$.",
@@ -35,7 +23,43 @@
           "title": "连续对偶哈恩生成级数的杰克逊导数与阿斯基–威尔逊多项式",
           "value": "这条等式询问，对连续对偶哈恩生成级数迭代施行杰克逊求导，能否带着指定因子得到阿斯基–威尔逊体系中的下一族多项式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 的两个分母均为空积且 AW₀=1。q=0 时 d₀ 由 q⁻¹(−q) 的可去值给出。t=0 时用 (3.1) 的常数项，包含 q=0 的中间轨道点。q=1 的 Hermite 极限由 Remark 4 另以 [i]_q! 及缩放后的多项式处理。",
+        "correspondence": {
+          "conclusion": "右侧保留原印 (1−q)^n，乘以 d=t 时的 AWₙ，除以 (at,bt,ct)_n，再乘同一 F(t)。式 (3.1) 的实际移位因子为 (1−q)^(−n)，与第 7 页包括猜想在内的所印 q-Rodrigues 型因子有差异。二者均如实记录。",
+          "correspondence": "本版管理详情的 leanStatement 字节与 Target.lean 相同，英文题面、假设、来源及标题与冻结 README 相同。解码后的中英文七项独立公式逐字相同。行内数学仅有中文用正文说明自然数及词序和空格差异，定义与量词相同。",
+          "definitions": "§1.2 的 q 阶乘、二项系数及 Pochhammer，式 (1.5) 的连续对偶哈恩递推和式 (1.6) 的 2^n p_n 归一化，均可逐项对回 Lean。第 6 页 Remark 3 固定差商的符号，式 (3.1) 决定零点续接。",
+          "hypotheses": "冻结稿取实数、n≥0、−1<q<1、|x|≤1、|t|<1，加上外分母、逐项连接分母及有限 Jackson 轨道的绝对收敛条件。边界按第 2 页、第 5 至第 7 页及公式的定义域明确。",
+          "reviewer": "site-review-s4EZF8HVig6NI8cwCKX2xJgEL1vPwnnTJ8eNTNZjCig",
+          "scope": "第 1 至第 2 页引言提出体系提升，第 5 页 Theorem 1 只到连续对偶哈恩。第 7 页 Remark 4 采取另行缩放。命题 3 的声明在第 7 页，相关的阶一警示在第 8 页，证明在第 11 页。第 8 页 Problem 1 问 AW 输入和存在三项递推乘子，故 244C 另立。",
+          "source_statement": "固定 PDF 首页标记 arXiv:1204.0972v2，2012 年 8 月 19 日。§3 印刷页及文件页均为第 7 页。原文 ‘Thus it is natural to pose the following hypothesis.’ 随即标 ‘Conjecture 1.’ 并显示所录等式，下一句指定式 (1.6) 的 AWₙ。"
+        },
+        "dependencies": "数学核对依据同一固定 PDF 的 §1.2、(1.5)、(1.6)、(2.6)、(3.1) 与命题 1、3。244C 的固定声明是 ¬ claim，其中 generating 的第 i 项使用 AW_i 且乘子为存在量化的三项递推族。缺针对当前 Target.lean 的固定 Lean 否证或证明。",
+        "domains": "按 (1.5) 的多项式定义在实数上核读。§1.3 的正测度条件不参与运行递推。|x|≤1 与 |t|<1 对回 §2 的相邻公式，−1<q<1 排除未缩放的 q=1。外分母及连接分母的非零与有限轨道的绝对收敛是冻结稿明示的定义性前提。",
+        "evidence": {
+          "audit_sha256": "9ea8324f949da9fc530f9b741637aa082911bb2b8c55d508295a0e915e2e24af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3792efe88b9de58445be555b44f08d60929b745146ff3e8a9f2ebcf36cdc8c1"
+        },
+        "nonvacuity": "q=x=0、a=b=c=t=1/2 时，外分母为 27/64。一阶唯一非平凡连接分母 15/16，二阶均为 1。ψ₀=1、ψ₁=−11/8、ψ₂=−1/4，由 ψ_(j+2)=−ψ_j 得 F(1/2)=2/5，F(0)=1，绝对收敛。阶一两边为 −6/5 和 −1024/675，阶二为 7/20 和 56/135。",
+        "preparer": "site-publication-14825a76b85b7ed0d2f10f00fb1f97739534775d",
+        "reviewer": "site-review-s4EZF8HVig6NI8cwCKX2xJgEL1vPwnnTJ8eNTNZjCig",
+        "source_sha256": "6934671de87476838651f51c454828c596e790ad078b9a024251ce0cd1321aaf",
+        "target_digest": "381736c0fedd3618e71d9c9057e54e2083ec1f1cf8a80ca33568184df1b60f84"
+      },
+      "source": {
+        "authors": [
+          "Paweł J. Szabłowski"
+        ],
+        "locator": "Section Three, Conjecture One, page seven",
+        "path": "README.md",
+        "prior_credit": "Paweł J. Szabłowski stated the conjecture. The paper gives a separately rescaled classical limit and discusses the zero-base case.",
+        "revision": "14825a76b85b7ed0d2f10f00fb1f97739534775d",
+        "sha256": "6934671de87476838651f51c454828c596e790ad078b9a024251ce0cd1321aaf"
+      },
+      "state": "ready",
+      "target_digest": "381736c0fedd3618e71d9c9057e54e2083ec1f1cf8a80ca33568184df1b60f84"
     }
   }
 }
